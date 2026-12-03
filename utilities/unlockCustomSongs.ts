@@ -51,7 +51,7 @@ export const unlockCustomSongs = async () => {
   //create a new array with the new size and copy the old values into the new
   const newTranslations = Il2Cpp.array(
     lang.class("com.spaceape.sharedlang.Translation"),
-    newLength
+    newLength,
   ) as Il2Cpp.Array;
   for (var i = 0; i < tr.length; i++) {
     newTranslations.set(i, tr.get(i));
@@ -67,8 +67,8 @@ export const unlockCustomSongs = async () => {
     .method("CreateTransaction")
     .invoke(
       RakshaModel.class(
-        "com.spaceape.flamingo.model.BeatmapRewardSource"
-      ).field("CardCase").value
+        "com.spaceape.flamingo.model.BeatmapRewardSource",
+      ).field("CardCase").value,
     ) as Il2Cpp.Object;
 
   const promises: Promise<void>[] = [];
@@ -81,10 +81,10 @@ export const unlockCustomSongs = async () => {
           .invoke(
             customSongs[x].template,
             RakshaModel.class(
-              "com.spaceape.flamingo.model.BeatmapRewardSource"
+              "com.spaceape.flamingo.model.BeatmapRewardSource",
             ).field("CardCase").value,
             transaction,
-            transaction
+            transaction,
           );
 
         //create the new translations
@@ -95,7 +95,7 @@ export const unlockCustomSongs = async () => {
             .value.toString()
             .slice(1, -1),
           customSongs[x].title,
-          locale
+          locale,
         );
 
         const artistTranslation = new Translation(
@@ -105,14 +105,14 @@ export const unlockCustomSongs = async () => {
             .value.toString()
             .slice(1, -1),
           customSongs[x].artist,
-          locale
+          locale,
         );
 
         //add them in
         newTranslations.set(index++, nameTranslation.build());
         newTranslations.set(index++, artistTranslation.build());
         resolve();
-      })
+      }),
     );
   }
 
@@ -139,7 +139,7 @@ const applyCustomSongScores = async () => {
   // fetch scores
   Logger.log("Fetching scores for: " + cinta);
   const scores = JSON.parse(
-    await customServerNetworkRequest("/scores", { cinta })
+    await customServerNetworkRequest("/scores", { cinta }),
   );
   Logger.log(JSON.stringify(scores));
 
@@ -168,7 +168,7 @@ const applyCustomSongScores = async () => {
     const template = beatmap.field("_template").value;
 
     const BeatmapScore = RakshaModel.class(
-      "com.spaceape.config.BeatmapScore"
+      "com.spaceape.config.BeatmapScore",
     ).alloc();
     BeatmapScore.method(".ctor").invoke(root);
     BeatmapScore.field("absoluteScore").value = score.absoluteScore;

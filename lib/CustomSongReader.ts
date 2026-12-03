@@ -1,6 +1,7 @@
 //@ts-nocheck
 
 import Java from "frida-java-bridge";
+import fs from "frida-fs";
 import BeatmapTemplate from "./BeatmapTemplate.js";
 import DataCache from "./DataCache.js";
 import Device from "./Device.js";
@@ -52,8 +53,8 @@ export default class CustomSongReader {
     const promises = [];
     const moddedFiles = [];
 
-    let file = Java.use("java.io.File");
-    let files = file.$new("sdcard/beatstar/songs").listFiles();
+    const songsDir = "sdcard/beatstar/songs";
+    const files = fs.readdirSync(songsDir).map((name) => `${songsDir}/${name}`);
 
     const langConfig = ClassCache.langConfig;
 

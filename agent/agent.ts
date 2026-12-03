@@ -36,16 +36,16 @@ function checkForStoragePermissions() {
     const intentClass = Java.use("android.content.Intent");
     const Settings = Java.use("android.provider.Settings");
     const uri = Java.use("android.net.Uri").parse(
-      `package:${context.getPackageName()}`
+      `package:${context.getPackageName()}`,
     );
     const intent = intentClass.$new(
       Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION.value,
-      uri
+      uri,
     );
     intent.addFlags(268435456);
 
     Device.toast(
-      "You're missing storage permissions. Add them here and restart."
+      "You're missing storage permissions. Add them here and restart.",
     );
 
     context.startActivity(intent);
@@ -88,7 +88,7 @@ Il2Cpp.perform(async () => {
       break;
     case "NEW_VERSION":
       Device.toast(
-        "Script updated. Please restart Beatstar unless following #instructions."
+        "Script updated. Please restart Beatstar unless following #instructions.",
       );
       break;
     case "SERVER_DOWN":
@@ -121,9 +121,8 @@ const executeScript = async () => {
   const decrypted = decrypt(code);
 
   //the script should be responsible for showing "Mod loaded." so we don't get false positives
-
   try {
-    eval(decrypted);
+    new Function(decrypted)();
   } catch (e) {
     const error = e as Error;
     Logger.log(`Error running script: ${error.message}`);
@@ -146,7 +145,8 @@ async function run(): Promise<RPCStatus> {
   Logger.log("Doing version checks");
   const localVersion = getLocalVersion();
   Logger.log("Local version: " + localVersion);
-  const liveVersion = await getLiveVersion();
+  //let liveVersion = await getLiveVersion();
+  let liveVersion = null;
   Logger.log("Live version: " + liveVersion);
 
   return new Promise(async function (resolve, reject) {

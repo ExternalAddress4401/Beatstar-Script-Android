@@ -23,7 +23,7 @@
     "assert-browserify": "^2.0.0",
     "esbuild": "^0.17.18",
     "frida-compile": "^19.1.0",
-    "frida-fs": "^8.1.2",
+    "frida-fs": "^7.0.0",
     "frida-il2cpp-bridge": "^0.14.0",
     "frida-java-bridge": "^7.1.0"
   },
