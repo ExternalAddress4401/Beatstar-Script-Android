@@ -23,7 +23,9 @@ export const unlockCustomSongs = async () => {
 
   setDataCache(new DataCache(RakshaModel));
 
-  songNameHack();
+  // Since we inject the translation properties into LangConfig we don't need to hook
+  // translations. This made the list load really slow
+  //songNameHack();
   hookOnDeviceBundles();
   ignoreBundleHash();
   hookRemoteBundles();
