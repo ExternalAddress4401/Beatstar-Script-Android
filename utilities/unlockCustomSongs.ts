@@ -16,6 +16,7 @@ import Device from "../lib/Device.js";
 import ClassCache from "../lib/ClassCache.js";
 import { ignoreBundleHash } from "../customs/ignoreBundleHash.js";
 import Logger from "../lib/Logger.js";
+import { customSongSearch } from "../functions/customSongSearch.js";
 
 export const unlockCustomSongs = async () => {
   const RakshaModel = Il2Cpp.domain.assembly("RakshaModel").image;
@@ -26,6 +27,7 @@ export const unlockCustomSongs = async () => {
   // Since we inject the translation properties into LangConfig we don't need to hook
   // translations. This made the list load really slow
   //songNameHack();
+  customSongSearch();
   hookOnDeviceBundles();
   ignoreBundleHash();
   hookRemoteBundles();
