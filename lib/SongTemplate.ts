@@ -54,7 +54,7 @@ export default class SongTemplate {
   MusicKitData_id: number;
   _MusicKitData: any;
   //groups_id
-  //goroups
+  //groups
   //HoldHapticTypeOverride
   //HoldScoringBeatTypeOverride
   //bangroup_id
@@ -65,10 +65,12 @@ export default class SongTemplate {
   audioAsset_id: string;
   _audioAsset: UnityAsset;
   path: string;
+  genre: string;
 
-  constructor(id: number, path: string) {
+  constructor(id: number, path: string, genre: string) {
     this.id = id;
     this.path = path;
+    this.genre = genre;
   }
   from(object: any) {
     this.id = object.id;
@@ -83,7 +85,7 @@ export default class SongTemplate {
     this._GenreTags = object._GenreTags;
     this.WwiseSwitch = new WwiseSwitch(
       object.WwiseSwitch.switchId,
-      object.WwiseSwitch.switchState
+      object.WwiseSwitch.switchState,
     );
     this.CheckpointOutlineColour = object.CheckpointOutlineColour;
     this.ColorGradientInGame = object.ColorGradientInGame;
@@ -93,8 +95,8 @@ export default class SongTemplate {
           el.glowColor,
           el.perfectBarColor,
           el.invertPerfectBar,
-          el.VFXColor
-        )
+          el.VFXColor,
+        ),
     );
     this.TrackIntensityGlow = object.TrackIntensityGlow;
     this.VFXColor = object.VFXColor;
@@ -124,7 +126,7 @@ export default class SongTemplate {
       .field("Root").value as Il2Cpp.Object;
 
     let template = RakshaModel.class(
-      "com.spaceape.config.SongTemplate"
+      "com.spaceape.config.SongTemplate",
     ).alloc();
     template.method(".ctor").invoke(root);
 
@@ -132,7 +134,7 @@ export default class SongTemplate {
     if (this.BPM) template.field("BPM").value = this.BPM;
     if (this.CoverArtAsset_id)
       template.field("CoverArtAsset_id").value = Il2Cpp.string(
-        this.CoverArtAsset_id
+        this.CoverArtAsset_id,
       );
     if (this._CoverArtAsset)
       template.field("_CoverArtAsset").value = this._CoverArtAsset.build();
@@ -145,28 +147,27 @@ export default class SongTemplate {
 
     if (this.ColorGradient)
       template.field("ColorGradient").value = new GradientTO(
-        this.ColorGradient
+        this.ColorGradient,
       ).build();
-
     if (this.GenreTags_id)
       template.field("GenreTags_id").value = Il2Cpp.array(
         mscorlib.class("System.UInt32"),
-        this.GenreTags_id
+        this.GenreTags_id,
       );
     if (this._GenreTags)
       template.field("_GenreTags").value = Il2Cpp.array(
         RakshaModel.class("com.spaceape.config.SongTag"),
-        this._GenreTags.map((el) => el.build())
+        this._GenreTags.map((el) => el.build()),
       );
     if (this.WwiseSwitch)
       template.field("WwiseSwitch").value = this.WwiseSwitch.build();
     if (this.CheckpointOutlineColour)
       template.field("CheckpointOutlineColour").value = Il2Cpp.string(
-        this.CheckpointOutlineColour
+        this.CheckpointOutlineColour,
       );
     if (this.ColorGradientInGame)
       template.field("ColorGradientInGame").value = new GradientTO(
-        this.ColorGradientInGame
+        this.ColorGradientInGame,
       ).build();
 
     if (this.StreakConfig) {
@@ -176,24 +177,24 @@ export default class SongTemplate {
             el.glowColor,
             el.perfectBarColor,
             el.invertPerfectBar,
-            el.VFXColor
-          )
+            el.VFXColor,
+          ),
       );
       template.field("StreakConfig").value = Il2Cpp.array(
         RakshaModel.class("com.spaceape.config.SongStreakColorTemplate"),
-        streaks.map((el) => el.build())
+        streaks.map((el) => el.build()),
       );
     }
 
     if (this.TrackIntensityGlow)
       template.field("TrackIntensityGlow").value = Il2Cpp.string(
-        this.TrackIntensityGlow
+        this.TrackIntensityGlow,
       );
     if (this.VFXColor)
       template.field("VFXColor").value = Il2Cpp.string(this.VFXColor);
     if (this.VFXAlternativeColor)
       template.field("VFXAlternativeColor").value = Il2Cpp.string(
-        this.VFXAlternativeColor
+        this.VFXAlternativeColor,
       );
     if (this.BibleId)
       template.field("BibleId").value = Il2Cpp.string(this.BibleId);
@@ -204,11 +205,11 @@ export default class SongTemplate {
       template.field("LegalState").value = new LegalState("Approved").build();
     if (this.SongContentState)
       template.field("SongContentState").value = new SongContentState(
-        "Master"
+        "Master",
       ).build();
     if (this.LegalAttribution)
       template.field("LegalAttribution").value = Il2Cpp.string(
-        this.LegalAttribution
+        this.LegalAttribution,
       );
     if (this.SilentBeats)
       template.field("SilentBeats").value = this.SilentBeats;
@@ -216,13 +217,13 @@ export default class SongTemplate {
       template.field("MusicFileSourceID").value = this.MusicFileSourceID;
     if (this.SongTitleLoc_id)
       template.field("SongTitleLoc_id").value = Il2Cpp.string(
-        this.SongTitleLoc_id
+        this.SongTitleLoc_id,
       );
     if (this._SongTitleLoc)
       template.field("_SongTitleLoc").value = this._SongTitleLoc.build();
     if (this.SongArtistLoc_id)
       template.field("SongArtistLoc_id").value = Il2Cpp.string(
-        this.SongArtistLoc_id
+        this.SongArtistLoc_id,
       );
     if (this._SongArtistLoc)
       template.field("_SongArtistLoc").value = this._SongArtistLoc.build();
@@ -239,7 +240,7 @@ export default class SongTemplate {
     this._CoverArtAsset = new UnityAsset(
       "292f1a28f6388794f87eae271f91692b",
       "Assets/Textures/AlbumArtwork/FooFighter_Everlong.png",
-      this.path + "artwork.bundle"
+      this.path + "artwork.bundle",
     );
     this.TimeSignature = 4;
     this.BaseColor = "1467A1"; //top circle color
@@ -251,7 +252,6 @@ export default class SongTemplate {
     ];
     this.GenreTags_id = [12];
     this._GenreTags = [new SongTag()];
-    this._GenreTags[0].test();
     this.WwiseSwitch = new WwiseSwitch(39444145, 542719590);
     this.CheckpointOutlineColour = "1467A1";
     this.ColorGradientInGame = [
@@ -308,7 +308,7 @@ export default class SongTemplate {
     this._audioAsset = new UnityAsset(
       "292f1a28f6388794f87eae271f91692c",
       "Assets/Audio/Banks/TST00026.bytes",
-      this.path + "audio.bundle"
+      this.path + "audio.bundle",
     );
   }
   changeDetails(name: string, artist: string, bpm: number) {

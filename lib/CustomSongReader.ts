@@ -81,7 +81,11 @@ export default class CustomSongReader {
 
           data.path = `file:///${files[x]}/`;
 
-          let t = new BeatmapTemplate(parseInt(data.id), data.path);
+          let t = new BeatmapTemplate(
+            parseInt(data.id),
+            data.path,
+            data.genre ?? "rock",
+          );
 
           let score = data.maxScore ? parseInt(data.maxScore) : 500000;
 
@@ -134,6 +138,7 @@ export default class CustomSongReader {
           try {
             template = t.build();
           } catch (e) {
+            console.log(e);
             brokenSongs.push(data.title);
             return resolve();
           }

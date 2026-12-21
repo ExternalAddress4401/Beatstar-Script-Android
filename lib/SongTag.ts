@@ -2,7 +2,21 @@ export default class SongTag {
   id: number;
   idLabel: string;
 
-  constructor() {}
+  constructor(idLabel?: string) {
+    const table = {
+      alternative: 7,
+      classical: 26,
+      country: 17,
+      dance: 14,
+      "hip-hop": 6,
+      pop: 9,
+      "r&b": 11,
+      rock: 12,
+    };
+    this.id = table[idLabel] ?? 12;
+    this.idLabel = Il2Cpp.string(idLabel ?? "rock");
+  }
+
   build() {
     const RakshaModel = Il2Cpp.domain.assembly("RakshaModel").image;
     const root = Il2Cpp.domain
@@ -14,12 +28,7 @@ export default class SongTag {
     songTag.method(".ctor").invoke(root);
 
     songTag.field("id").value = this.id;
-    songTag.field("idLabel").value = Il2Cpp.string(this.idLabel);
-
+    songTag.field("idLabel").value = this.idLabel;
     return songTag;
-  }
-  test() {
-    this.id = 12;
-    this.idLabel = "rock";
   }
 }

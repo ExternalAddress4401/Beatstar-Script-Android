@@ -26,10 +26,12 @@ export default class BeatmapVariant {
   Description: string;
   BeatmapType: BeatmapType;
   path: string;
+  songTemplate: SongTemplate;
 
-  constructor(id: number, path: string) {
+  constructor(id: number, path: string, songTemplate: SongTemplate) {
     this.Song_id = id;
     this.path = path;
+    this.songTemplate = songTemplate;
   }
   build() {
     const RakshaModel = Il2Cpp.domain.assembly("RakshaModel").image;
@@ -39,7 +41,7 @@ export default class BeatmapVariant {
       .field("Root").value as Il2Cpp.Object;
 
     let template = RakshaModel.class(
-      "com.spaceape.config.BeatmapVariant"
+      "com.spaceape.config.BeatmapVariant",
     ).alloc();
     template.method(".ctor").invoke(root);
 
@@ -62,7 +64,7 @@ export default class BeatmapVariant {
     }
     template.field("NumStars").value = this.NumStars;
     template.field("InteractionsAsset_id").value = Il2Cpp.string(
-      this.InteractionsAsset_id
+      this.InteractionsAsset_id,
     );
     if (this._InteractionsAsset) {
       template.field("_InteractionsAsset").value =
@@ -80,8 +82,7 @@ export default class BeatmapVariant {
     //this.id = 508;
     this.id = 2223;
     this.idLabel = "77-1";
-    this._Song = new SongTemplate(this.Song_id, this.path);
-    this._Song.test();
+    this._Song = this.songTemplate;
     this.MaxNumLanes = 3;
     //this.MaxScore = 235200;
     this.MaxScore = 935200;
@@ -98,7 +99,7 @@ export default class BeatmapVariant {
     this._InteractionsAsset = new UnityAsset(
       "5f2e85c4a16fd491c9527e2c25764141",
       "Assets/beatmapInteractions/508.bytes",
-      this.path + "chart.bundle"
+      this.path + "chart.bundle",
     );
     this.Description = "Hard";
   }
@@ -109,7 +110,7 @@ export default class BeatmapVariant {
     sections: number,
     maxScore: number,
     numberOfLanes: number,
-    type: string
+    type: string,
   ) {
     this._Song.changeDetails(name, artist, bpm);
     this.NumStars = sections;
