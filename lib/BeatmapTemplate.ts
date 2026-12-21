@@ -61,7 +61,7 @@ export default class BeatmapTemplate {
         alternative: 7,
         classical: 26,
         country: 17,
-        dance: 14,
+        dance: 4,
         "hip-hop": 6,
         pop: 9,
         "r&b": 11,
