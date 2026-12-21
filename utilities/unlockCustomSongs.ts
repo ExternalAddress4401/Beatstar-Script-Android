@@ -13,7 +13,6 @@ import Translation from "../lib/Translation.js";
 import { songNameHack } from "../hacks/songName.js";
 import { customServerNetworkRequest, scoreToMedal } from "../lib/Utilities.js";
 import Device from "../lib/Device.js";
-import ClassCache from "../lib/ClassCache.js";
 import { ignoreBundleHash } from "../customs/ignoreBundleHash.js";
 import Logger from "../lib/Logger.js";
 import { customSongSearch } from "../functions/customSongSearch.js";
@@ -33,7 +32,9 @@ export const unlockCustomSongs = async () => {
   hookRemoteBundles();
 
   //get the lang config to set the translations later
-  const translations = ClassCache.langConfig;
+  const translations = Il2Cpp.gc.choose(
+    lang.class("com.spaceape.sharedlang.LangConfig"),
+  )[0];
 
   const tr = translations.field("translations").value as Il2Cpp.Array;
   const locale = (
@@ -64,8 +65,13 @@ export const unlockCustomSongs = async () => {
   //simplify the process with an index for where to add new values
   let index = tr.length;
 
-  let unlockSongProcess = ClassCache.unlockSongProcess;
-  let userBeatmaps = ClassCache.userBeatmaps;
+  const metalogic = Il2Cpp.domain.assembly("MetaLogic").image;
+  let unlockSongProcess = Il2Cpp.gc.choose(
+    metalogic.class("UnlockSongProcess"),
+  )[0];
+  let userBeatmaps = Il2Cpp.gc.choose(
+    metalogic.class("com.spaceape.flamingo.model.UserBeatmaps"),
+  )[0];
 
   let transaction = userBeatmaps
     .method("CreateTransaction")
@@ -80,41 +86,45 @@ export const unlockCustomSongs = async () => {
   for (var x = 0; x < customSongs.length; x++) {
     promises.push(
       new Promise((resolve, reject) => {
-        unlockSongProcess
-          .method("Cmd_UnlockSong")
-          .invoke(
-            customSongs[x].template,
-            RakshaModel.class(
-              "com.spaceape.flamingo.model.BeatmapRewardSource",
-            ).field("CardCase").value,
-            transaction,
-            transaction,
+        try {
+          unlockSongProcess
+            .method("Cmd_UnlockSong")
+            .invoke(
+              customSongs[x].template,
+              RakshaModel.class(
+                "com.spaceape.flamingo.model.BeatmapRewardSource",
+              ).field("CardCase").value,
+              transaction,
+              transaction,
+            );
+
+          //create the new translations
+          const nameTranslation = new Translation(
+            customSongs[x].template
+              .field("_Song")
+              .value.field("SongTitleLoc_id")
+              .value.toString()
+              .slice(1, -1),
+            customSongs[x].title,
+            locale,
           );
 
-        //create the new translations
-        const nameTranslation = new Translation(
-          customSongs[x].template
-            .field("_Song")
-            .value.field("SongTitleLoc_id")
-            .value.toString()
-            .slice(1, -1),
-          customSongs[x].title,
-          locale,
-        );
+          const artistTranslation = new Translation(
+            customSongs[x].template
+              .field("_Song")
+              .value.field("SongArtistLoc_id")
+              .value.toString()
+              .slice(1, -1),
+            customSongs[x].artist,
+            locale,
+          );
 
-        const artistTranslation = new Translation(
-          customSongs[x].template
-            .field("_Song")
-            .value.field("SongArtistLoc_id")
-            .value.toString()
-            .slice(1, -1),
-          customSongs[x].artist,
-          locale,
-        );
-
-        //add them in
-        newTranslations.set(index++, nameTranslation.build());
-        newTranslations.set(index++, artistTranslation.build());
+          //add them in
+          newTranslations.set(index++, nameTranslation.build());
+          newTranslations.set(index++, artistTranslation.build());
+        } catch (e) {
+          Logger.log("Error loading custom: " + e);
+        }
         resolve();
       }),
     );
@@ -124,7 +134,6 @@ export const unlockCustomSongs = async () => {
 
   //set the new translations
   translations.field("translations").value = newTranslations;
-
   applyCustomSongScores();
   Device.toast("Custom songs unlocked.");
 };
